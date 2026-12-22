@@ -1,0 +1,51 @@
+{% extends "misago/base.html" %}
+{% load i18n misago_component %}
+
+
+{% block title %}
+  {% translate "Most active posters" context "thread posters page title" %} | {{ thread }} | {{ settings.forum_name }}
+{% endblock title %}
+
+
+{% block content %}
+<div class="page page-thread">
+  <div class="container page-container">
+
+    {% includecomponent breadcrumbs %}
+
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">
+          {% translate "Most active posters" context "thread posters page" %}
+        </h3>
+      </div>
+      <ul class="list-group">
+        {% for poster in posters %}
+          <li class="list-group-item">
+            {% if poster.user %}
+              <a href="{{ poster.user.get_absolute_url }}">{{ poster.user.username }}</a>
+            {% else %}
+              {{ poster.name }}
+            {% endif %}
+            <span class="badge">
+              {% blocktranslate count posts=poster.posts trimmed context "thread posters page" %}
+                {{ posts }} post
+              {% plural %}
+                {{ posts }} posts
+              {% endblocktranslate %}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="panel-footer">
+        <a href="{{ thread_url }}" class="btn btn-default">
+          {% translate "Back to thread" context "thread posters page" %}
+        </a>
+      </div>
+    </div>
+
+    {% include "misago/main_footer.html" %}
+
+  </div>
+</div>
+{% endblock content %}

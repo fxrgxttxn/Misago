@@ -1,0 +1,68 @@
+{% extends "misago/base.html" %}
+{% load i18n misago_avatars misago_component %}
+
+
+{% block title %}
+  {% translate "Top posters" context "thread top posters page title" %} | {{ thread }} | {{ block.super }}
+{% endblock title %}
+
+
+{% block content %}
+<div class="page page-thread">
+  <div class="container page-container">
+
+    {% includecomponent breadcrumbs %}
+
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">
+          {% translate "Top posters" context "thread top posters" %}
+        </h3>
+      </div>
+      {% if top_posters %}
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>{% translate "Rank" context "thread top posters" %}</th>
+                <th>{% translate "User" context "thread top posters" %}</th>
+                <th class="text-right">{% translate "Posts" context "thread top posters" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for poster in top_posters %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>
+                    {% if poster.user %}
+                      <a href="{{ poster.user.get_absolute_url }}">
+                        <img src="{{ poster.user|avatar:32 }}" srcset="{{ poster.user|avatar:64 }}" width="32" height="32" alt="" />
+                        {{ poster.user.username }}
+                      </a>
+                    {% else %}
+                      {{ poster.user_name }}
+                    {% endif %}
+                  </td>
+                  <td class="text-right">{{ poster.posts }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="panel-body">
+          {% translate "No posts in this thread." context "thread top posters blankslate" %}
+        </div>
+      {% endif %}
+      <div class="panel-footer">
+        <a href="{{ thread_url }}" class="btn btn-default">
+          {% translate "Back to thread" context "thread top posters" %}
+        </a>
+      </div>
+    </div>
+
+    {% include "misago/main_footer.html" %}
+
+  </div>
+</div>
+{% endblock content %}

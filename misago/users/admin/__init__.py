@@ -6,6 +6,7 @@ from django.utils.translation import pgettext_lazy
 from .djangoadmin import UserAdminModel
 from .views.bans import BansList, DeleteBan, EditBan, NewBan
 from .views.datadownloads import DataDownloadsList, RequestDataDownloads
+from .views.export import ExportUsersCSV
 from .views.ranks import (
     DefaultRank,
     DeleteRank,
@@ -32,6 +33,7 @@ class MisagoAdminExtension:
             path("", UsersList.as_view(), name="index"),
             path("<int:page>/", UsersList.as_view(), name="index"),
             path("new/", NewUser.as_view(), name="new"),
+            path("export/", ExportUsersCSV.as_view(), name="export"),
             path("edit/<int:pk>/", EditUser.as_view(), name="edit"),
         )
 

@@ -15,3 +15,4 @@ from .post import (
     post,
     redirect_to_post,
 )
+from .top_posters import ThreadTopPostersView

@@ -48,6 +48,7 @@ urlpatterns = [
 
 # Register API
 apipatterns = hooks.apipatterns + [
+    path("", include("misago.categories.api.urls")),
     path("", include("misago.legal.urls.api")),
     path("", include("misago.markup.urls")),
     path("", include("misago.users.urls.api")),

@@ -4,6 +4,15 @@
 
 {% block page-actions %}
 <div class="col-auto page-action">
+  <form action="{% url 'misago:admin:users:download' %}" method="post" data-delete-confirmation="true">
+    {% csrf_token %}
+    <button class="btn btn-light btn-sm">
+      <span class="fa fa-download"></span>
+      {% translate "Download CSV" context "admin users" %}
+    </button>
+  </form>
+</div>
+<div class="col-auto page-action">
   <a href="{% url 'misago:admin:users:new' %}" class="btn btn-primary btn-sm">
     <span class="fa fa-plus-circle"></span>
     {% translate "New user" context "admin users" %}

@@ -6,6 +6,7 @@ from .views import (
     ThreadDetailView,
     ThreadListView,
     ThreadPostLastView,
+    ThreadPostersView,
     ThreadPostSolutionView,
     ThreadPostUnapprovedView,
     ThreadPostUnreadView,
@@ -21,6 +22,8 @@ thread_post_last_view = extensions.get(ThreadPostLastView).as_view()
 thread_post_unapproved_view = extensions.get(ThreadPostUnapprovedView).as_view()
 thread_post_unread_view = extensions.get(ThreadPostUnreadView).as_view()
 thread_post_solution_view = extensions.get(ThreadPostSolutionView).as_view()
+
+thread_posters_view = extensions.get(ThreadPostersView).as_view()
 
 urlpatterns = [
     path("post/<int:post_id>/", post, name="post"),
@@ -74,6 +77,11 @@ urlpatterns = [
         "t/<slug:slug>/<int:thread_id>/unread/",
         thread_post_unread_view,
         name="thread-post-unread",
+    ),
+    path(
+        "t/<slug:slug>/<int:thread_id>/posters/",
+        thread_posters_view,
+        name="thread-posters",
     ),
     path(
         "t/<slug:slug>/<int:thread_id>/solution/",
